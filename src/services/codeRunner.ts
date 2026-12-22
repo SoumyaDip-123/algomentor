@@ -147,7 +147,7 @@ self.onmessage = function(e) {
   try {
     const factory = new Function(
       'console',
-      '"use strict";\\n' + code + '\\nif (typeof ' + functionName + ' !== "function") { throw new ReferenceError("Function \\"" + ' + JSON.stringify(functionName) + ' + "\\" is not defined. Please keep the starter signature."); }\\nreturn ' + functionName + ';'
+      '"use strict";\\n' + code + '\\nif (typeof ' + functionName + ' !== "function") { throw new ReferenceError("Function ' + functionName + ' is not defined. Please keep the starter signature."); }\\nreturn ' + functionName + ';'
     );
     userFn = factory(safeConsole);
   } catch (err) {

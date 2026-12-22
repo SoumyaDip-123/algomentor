@@ -237,7 +237,7 @@ export function ArenaPage() {
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Problem List Drawer */}
         {showList && (
-          <div className="hidden md:flex w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-950/90">
+          <div className={`${mobilePane === 'statement' ? 'hidden md:flex' : 'hidden'} w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-950/90 lg:flex`}>
             <div className="space-y-2 border-b border-slate-800 p-2.5">
               <div className="relative">
                 <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-500" />
@@ -680,7 +680,7 @@ export function ArenaPage() {
 
         {/* Right Docked AI Mentor */}
         {showMentor && (
-          <div className={`${mobilePane === 'ai' ? 'flex w-full' : 'hidden'} xl:flex xl:w-80 2xl:w-96 shrink-0 flex-col border-l border-slate-800`}>
+          <div className={`${mobilePane === 'ai' ? 'flex w-full min-w-0' : 'hidden'} xl:flex xl:w-80 2xl:w-96 shrink-0 flex-col border-l border-slate-800 overflow-hidden`}>
             <MentorChatPanel
               compact
               context={{

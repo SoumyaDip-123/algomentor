@@ -90,6 +90,25 @@ describe('Static Analyzer Rules', () => {
   });
 });
 
+describe('Code Runner Worker Source Syntax', () => {
+  it('evaluates starter code without SyntaxError in worker source', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync('src/services/codeRunner.ts', 'utf8');
+    // Ensure the malformed escaped quote pattern never returns
+    expect(src).not.toContain('Function \\\\"" +');
+    // Ensure starter code evaluates cleanly returning undefined -> test failure, not SyntaxError
+    const res = evaluateJavaScriptTests(
+      DSA_PROBLEMS[0].starterCode.javascript,
+      DSA_PROBLEMS[0].functionName,
+      DSA_PROBLEMS[0].argOrder,
+      DSA_PROBLEMS[0].testCases,
+    );
+    expect(res.syntaxError).toBeUndefined();
+    expect(res.ok).toBe(false);
+    expect(res.passedCount).toBe(0);
+  });
+});
+
 describe('Capgemini Quiz Bank & Storage Utils', () => {
   it('has unique quiz IDs, 4 options, and valid answer indexes', () => {
     const ids = new Set<string>();
